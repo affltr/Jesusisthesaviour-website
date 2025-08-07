@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Jesus Is The Saviour</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #f8f4ff 0%, #e8e0f5 50%, #d4c4e8 100%);
+            min-height: 100vh;
+            color: #4a2c5c;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(106, 67, 142, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(106, 67, 142, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2.5rem 0;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.3rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-weight: 500;
+        }
+
+        .nav-menu li a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-menu li a.active {
+            background: rgba(255, 255, 255, 0.25);
+            font-weight: bold;
+        }
+
+        main {
+            margin-top: 140px;
+            padding: 2rem 0;
+        }
+
+        .about-hero {
+            text-align: center;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            color: #6a438e;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+            color: #7854a1;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            margin: 3rem 0;
+            align-items: start;
+        }
+
+        .profile-section {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(106, 67, 142, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            animation: fadeInLeft 1s ease-out 0.5s both;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5fbf 0%, #6a438e 100%);
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            box-shadow: 0 8px 25px rgba(139, 95, 191, 0.4);
+        }
+
+        .profile-info h2 {
+            color: #6a438e;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info p {
+            color: #7854a1;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info {
+            background: rgba(139, 95, 191, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(139, 95, 191, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .ministry-stats {
+            background: rgba(139, 95, 191, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(139, 95, 191, 0.2);
+        }
+
+        .ministry-stats h3 {
+            color: #6a438e;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            margin-right: 1rem;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .stat-text {
+            color: #5a4c6b;
+            font-size: 0.9rem;
+        }
+
+        .stat-text strong {
+            color: #6a438e;
+            font-size: 1rem;
+        }
+
+        .personal-photo-section {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(139, 95, 191, 0.2);
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .personal-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #8b5fbf;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(139, 95, 191, 0.3);
+        }
+
+        .personal-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5fbf 0%, #6a438e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            margin: 0 auto 1rem;
+            box-shadow: 0 4px 15px rgba(139, 95, 191, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .photo-caption h3 {
+            color: #6a438e;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .photo-caption p {
+            color: #5a4c6b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .photo-verse {
+            font-style: italic;
+            color: #8b5fbf !important;
+            background: rgba(139, 95, 191, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 3px solid #8b5fbf;
+            text-align: left !important;
+        }
+
+        .contact-info h3 {
+            color: #6a438e;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            color: #5a4c6b;
+        }
+
+        .contact-item span {
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .story-section {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(106, 67, 142, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInRight 1s ease-out 0.7s both;
+        }
+
+        .story-section h2 {
+            color: #6a438e;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .story-section h3 {
+            color: #8b5fbf;
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .story-section p {
+            color: #5a4c6b;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .verse-highlight {
+            background: rgba(139, 95, 191, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid #8b5fbf;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .verse-highlight .verse-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #6a438e;
+            margin-bottom: 0.5rem;
+        }
+
+        .verse-highlight .verse-ref {
+            color: #8b5fbf;
+            font-weight: bold;
+        }
+
+        .mission-section {
+            background: linear-gradient(135deg, rgba(139, 95, 191, 0.1) 0%, rgba(106, 67, 142, 0.1) 100%);
+            padding: 3rem;
+            border-radius: 25px;
+            margin: 3rem 0;
+            text-align: center;
+            border: 2px solid rgba(139, 95, 191, 0.2);
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .mission-section h2 {
+            color: #6a438e;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-section p {
+            color: #5a4c6b;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .mission-values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .mission-value {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .mission-value:hover {
+            transform: translateY(-3px);
+        }
+
+        .mission-value h4 {
+            color: #6a438e;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .mission-value p {
+            color: #7854a1;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #6a438e 0%, #4a2c5c 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 2rem 0 1.5rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .footer-made-with {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .footer-made-with .heart {
+            color: #ff6b6b;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsiivinen suunnittelu */
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-menu {
+                gap: 1rem;
+            }
+            
+            .nav-menu li a {
+                font-size: 1rem;
+                padding: 0.4rem 0.8rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .mission-values {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">✝ Jesus Is The Saviour</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#about" class="active">About Me</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#donate">Donate</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="about-hero">
+            <h1>About Me</h1>
+            <p>Welcome to my journey of faith. Here you'll learn about who I am, my calling to serve Christ, and the mission God has placed on my heart.</p>
+        </section>
+
+        <section class="about-content">
+            <div class="profile-section">
+                <div class="profile-image">
+                    ✝
+                </div>
+                <div class="profile-info">
+                    <h2>Servant of Christ</h2>
+                    <p>"For I am not ashamed of the gospel"</p>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>Connect With Me</h3>
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>prayer@jesusisthesaviour.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>🕐</span>
+                        <span>Available for prayer 24/7</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>🌍</span>
+                        <span>Spreading God's love worldwide</span>
+                    </div>
+                </div>
+
+                <div class="ministry-stats">
+                    <h3>Ministry Journey</h3>
+                    <div class="stat-item">
+                        <div class="stat-number">✝️</div>
+                        <div class="stat-text">
+                            <strong>10+ Years</strong><br>
+                            Walking with Christ
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">📖</div>
+                        <div class="stat-text">
+                            <strong>500+ Articles</strong><br>
+                            Bible studies written
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">🙏</div>
+                        <div class="stat-text">
+                            <strong>1000+ Prayers</strong><br>
+                            Answered together
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">❤️</div>
+                        <div class="stat-text">
+                            <strong>Global Reach</strong><br>
+                            Touching lives worldwide
+                        </div>
+                    </div>
+                </div>
+
+                <div class="personal-photo-section">
+                    <div class="personal-icon">👤</div>
+                    <div class="photo-caption">
+                        <h3>Behind the Ministry</h3>
+                        <p>Just a regular person called by God to serve others and share His love. My heart is to see people encounter Jesus Christ and experience the transforming power of His grace.</p>
+                        <p class="photo-verse">"He has shown you, O mortal, what is good. And what does the Lord require of you? To act justly and to love mercy and to walk humbly with your God." - Micah 6:8</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-section">
+                <h2>My Story</h2>
+                
+                <h3>Called to Serve</h3>
+                <p>My journey with Christ began when I realized that Jesus is truly the way, the truth, and the life. What started as a personal relationship with my Savior has grown into a calling to share His love with others through this ministry.</p>
+
+                <div class="verse-highlight">
+                    <div class="verse-text">"But in your hearts revere Christ as Lord. Always be prepared to give an answer to everyone who asks you to give the reason for the hope that you have."</div>
+                    <div class="verse-ref">1 Peter 3:15</div>
+                </div>
+
+                <h3>The Heart of This Ministry</h3>
+                <p>This website was born out of a desire to create a space where believers can grow in their faith, find encouragement in God's Word, and connect with others who share the same hope in Christ. I believe that in our modern world, we need more than ever to hold fast to the truth of the Gospel.</p>
+
+                <p>Through Bible teachings, thoughtful articles, and a community of prayer, my hope is that this platform serves as a lighthouse pointing others toward the salvation that is found only in Jesus Christ.</p>
+
+                <h3>Why Jesus Is The Saviour</h3>
+                <p>The name of this ministry reflects the core truth of Christianity: Jesus Christ is the only way to salvation. He died for our sins, rose again, and offers eternal life to all who believe. This simple yet profound truth is what drives everything I do here.</p>
+
+                <div class="verse-highlight">
+                    <div class="verse-text">"Salvation is found in no one else, for there is no other name under heaven given to mankind by which we must be saved."</div>
+                    <div class="verse-ref">Acts 4:12</div>
+                </div>
+
+                <h3>My Daily Walk</h3>
+                <p>Every day, I strive to live according to God's Word and share His love through practical actions. My ministry isn't just about words—it's about demonstrating Christ's character through compassion, humility, and service to others.</p>
+
+                <p>I spend time each morning in prayer and Bible study, seeking God's guidance for the day ahead. This quiet time with the Lord shapes everything I do, from writing articles to responding to prayer requests from our community.</p>
+
+                <h3>What Drives Me</h3>
+                <p>The knowledge that Jesus Christ transformed my life completely drives my passion for this ministry. I was once lost, but now I am found. I was once blind, but now I see. This amazing grace compels me to share the Good News with anyone who will listen.</p>
+
+                <p>Every email I receive, every prayer request, every testimony shared—these remind me that God is still working miracles in people's lives today, just as He did 2000 years ago.</p>
+            </div>
+        </section>
+
+        <section class="mission-section">
+            <h2>Our Mission</h2>
+            <p>To glorify God by sharing the Gospel of Jesus Christ, encouraging believers in their faith journey, and building a community centered on Biblical truth and Christian love.</p>
+            
+            <div class="mission-values">
+                <div class="mission-value">
+                    <h4>📖 Bible-Centered</h4>
+                    <p>Every teaching and article is grounded in Scripture, helping believers grow in God's Word.</p>
+                </div>
+                
+                <div class="mission-value">
+                    <h4>🙏 Prayer-Focused</h4>
+                    <p>We believe in the power of prayer and encourage constant communication with God.</p>
+                </div>
+                
+                <div class="mission-value">
+                    <h4>❤️ Love-Driven</h4>
+                    <p>Christ's love motivates us to serve others with compassion and grace.</p>
+                </div>
+                
+                <div class="mission-value">
+                    <h4>🌟 Hope-Giving</h4>
+                    <p>We share the hope of salvation and eternal life through Jesus Christ.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#terms">Terms</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#gdpr">GDPR Policy</a>
+                <a href="#donation-policy">Donation Policy</a>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2025 Jesus Is The Saviour. All rights reserved. | "For God so loved the world..." John 3:16
+                </div>
+                <div class="footer-made-with">
+                    Made With <span class="heart">❤️</span> With Claude
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.mission-value').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

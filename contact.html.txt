@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Jesus Is The Saviour</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #f8f4ff 0%, #e8e0f5 50%, #d4c4e8 100%);
+            min-height: 100vh;
+            color: #4a2c5c;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(106, 67, 142, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(106, 67, 142, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2.5rem 0;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.3rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-menu li a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-menu li a.active {
+            background: rgba(255, 255, 255, 0.25);
+            font-weight: bold;
+        }
+
+        main {
+            margin-top: 140px;
+            padding: 2rem 0;
+        }
+
+        .contact-hero {
+            text-align: center;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .contact-hero h1 {
+            font-size: 3rem;
+            color: #6a438e;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .contact-hero p {
+            font-size: 1.2rem;
+            color: #7854a1;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-form-section {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(106, 67, 142, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInLeft 1s ease-out 0.5s both;
+        }
+
+        .contact-form-section h2 {
+            color: #6a438e;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #6a438e;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(139, 95, 191, 0.3);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: rgba(255, 255, 255, 0.8);
+            color: #4a2c5c;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #8b5fbf;
+            box-shadow: 0 0 10px rgba(139, 95, 191, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #8b5fbf 0%, #6a438e 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(139, 95, 191, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(139, 95, 191, 0.6);
+        }
+
+        .contact-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(106, 67, 142, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInRight 1s ease-out 0.7s both;
+            text-align: center;
+        }
+
+        .contact-card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #8b5fbf;
+        }
+
+        .contact-card h3 {
+            color: #6a438e;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: #5a4c6b;
+            margin-bottom: 0.5rem;
+        }
+
+        .prayer-request-section {
+            background: linear-gradient(135deg, rgba(139, 95, 191, 0.1) 0%, rgba(106, 67, 142, 0.1) 100%);
+            padding: 3rem;
+            border-radius: 25px;
+            margin: 3rem 0;
+            text-align: center;
+            border: 2px solid rgba(139, 95, 191, 0.2);
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .prayer-request-section h2 {
+            color: #6a438e;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .prayer-request-section p {
+            color: #5a4c6b;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .prayer-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .prayer-highlight {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .prayer-highlight:hover {
+            transform: translateY(-3px);
+        }
+
+        .prayer-highlight h4 {
+            color: #6a438e;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .prayer-highlight p {
+            color: #7854a1;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .verse-section {
+            text-align: center;
+            background: rgba(139, 95, 191, 0.1);
+            padding: 3rem;
+            border-radius: 30px;
+            margin: 3rem 0;
+            border: 2px solid rgba(139, 95, 191, 0.2);
+        }
+
+        .verse-text {
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #6a438e;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .verse-reference {
+            font-size: 1.1rem;
+            color: #8b5fbf;
+            font-weight: bold;
+        }
+
+        .response-promise {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border-left: 4px solid #8b5fbf;
+        }
+
+        .response-promise h3 {
+            color: #6a438e;
+            margin-bottom: 1rem;
+        }
+
+        .response-promise p {
+            color: #5a4c6b;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #6a438e 0%, #4a2c5c 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 2rem 0 1.5rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .footer-made-with {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .footer-made-with .heart {
+            color: #ff6b6b;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsiivinen suunnittelu */
+        @media (max-width: 768px) {
+            .contact-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-menu {
+                gap: 1rem;
+            }
+            
+            .nav-menu li a {
+                font-size: 1rem;
+                padding: 0.4rem 0.8rem;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .prayer-highlights {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">✝ Jesus Is The Saviour</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="#contact" class="active">Contact</a></li>
+                <li><a href="#donate">Donate</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="contact-hero">
+            <h1>Get In Touch</h1>
+            <p>I would love to hear from you! Whether you have questions, prayer requests, or simply want to share your testimony, please don't hesitate to reach out.</p>
+        </section>
+
+        <section class="contact-content">
+            <div class="contact-form-section">
+                <h2>Send Me a Message</h2>
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="messageType">Message Type</label>
+                        <select id="messageType" name="messageType">
+                            <option value="general">General Inquiry</option>
+                            <option value="prayer">Prayer Request</option>
+                            <option value="testimony">Share a Testimony</option>
+                            <option value="question">Biblical Question</option>
+                            <option value="feedback">Website Feedback</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Message *</label>
+                        <textarea id="message" name="message" required placeholder="Please share what's on your heart..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Send Message 📧</button>
+                </form>
+            </div>
+
+            <div class="contact-info-section">
+                <div class="contact-card">
+                    <div class="contact-card-icon">📧</div>
+                    <h3>Email</h3>
+                    <p>prayer@jesusisthesaviour.com</p>
+                    <p>I typically respond within 24 hours</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-card-icon">🙏</div>
+                    <h3>Prayer Line</h3>
+                    <p>Available 24/7</p>
+                    <p>Submit prayer requests anytime</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-card-icon">🌍</div>
+                    <h3>Ministry Reach</h3>
+                    <p>Global Online Ministry</p>
+                    <p>Serving believers worldwide</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="verse-section">
+            <div class="verse-text">
+                "Call to me and I will answer you and tell you great and unsearchable things you do not know."
+            </div>
+            <div class="verse-reference">Jeremiah 33:3</div>
+        </section>
+
+        <section class="prayer-request-section">
+            <h2>Prayer Request Ministry</h2>
+            <p>Your prayer requests are important to me and to God. I believe in the power of prayer and would be honored to lift up your needs before the throne of grace.</p>
+            
+            <div class="prayer-highlights">
+                <div class="prayer-highlight">
+                    <h4>🕐 Immediate Prayer</h4>
+                    <p>I pray for every request as soon as I receive it</p>
+                </div>
+                
+                <div class="prayer-highlight">
+                    <h4>🔒 Confidential</h4>
+                    <p>All prayer requests are kept private and confidential</p>
+                </div>
+                
+                <div class="prayer-highlight">
+                    <h4>📖 Scripture-Based</h4>
+                    <p>Prayers grounded in Biblical promises</p>
+                </div>
+                
+                <div class="prayer-highlight">
+                    <h4>💕 Personal Care</h4>
+                    <p>Each person is prayed for by name with love</p>
+                </div>
+            </div>
+
+            <div class="response-promise">
+                <h3>My Promise to You</h3>
+                <p>• I will pray for your request within 24 hours of receiving it</p>
+                <p>• I will send you a personal response with relevant scripture</p>
+                <p>• I will continue to pray for ongoing needs</p>
+                <p>• Your information will never be shared with anyone</p>
+            </div>
+        </section>
+
+        <section class="verse-section">
+            <div class="verse-text">
+                "Therefore confess your sins to each other and pray for each other so that you may be healed. The prayer of a righteous person is powerful and effective."
+            </div>
+            <div class="verse-reference">James 5:16</div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#terms">Terms</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#gdpr">GDPR Policy</a>
+                <a href="#donation-policy">Donation Policy</a>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2025 Jesus Is The Saviour. All rights reserved. | "Pray without ceasing." 1 Thessalonians 5:17
+                </div>
+                <div class="footer-made-with">
+                    Made With <span class="heart">❤️</span> With Claude
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Simple validation
+            if (!data.firstName || !data.email || !data.subject || !data.message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            
+            // Success message
+            alert(`Thank you, ${data.firstName}! Your message has been sent. You'll receive a personal response within 24 hours. God bless you!`);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.prayer-highlight').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

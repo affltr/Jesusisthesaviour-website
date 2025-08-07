@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Jesus Is The Saviour</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #f8f4ff 0%, #e8e0f5 50%, #d4c4e8 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(106, 67, 142, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2.5rem 0;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.3rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-menu li a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-menu li a.active {
+            background: rgba(255, 255, 255, 0.25);
+            font-weight: bold;
+        }
+
+        main {
+            margin-top: 140px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            padding: 2rem 0;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .blog-header {
+            background: linear-gradient(135deg, #6a438e 0%, #8b5fbf 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .blog-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .blog-posts {
+            padding: 0;
+        }
+
+        .blog-post {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 2.5rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .blog-post:hover {
+            background-color: #fafafa;
+        }
+
+        .blog-post:last-child {
+            border-bottom: none;
+        }
+
+        .post-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .post-category {
+            background: #6a438e;
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .post-date {
+            color: #888;
+        }
+
+        .post-title {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .post-title a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .post-title a:hover {
+            color: #6a438e;
+        }
+
+        .post-excerpt {
+            color: #555;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .read-more {
+            background: #6a438e;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .read-more:hover {
+            background: #8b5fbf;
+        }
+
+        .post-stats {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .widget {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .widget-header {
+            background: #6a438e;
+            color: white;
+            padding: 1.2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .widget-content {
+            padding: 1.5rem;
+        }
+
+        .recent-posts-list {
+            list-style: none;
+        }
+
+        .recent-posts-list li {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .recent-posts-list li:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .recent-post-title {
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .recent-post-title:hover {
+            color: #6a438e;
+        }
+
+        .recent-post-date {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .categories-list {
+            list-style: none;
+        }
+
+        .categories-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .categories-list a {
+            color: #555;
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .categories-list a:hover {
+            color: #6a438e;
+        }
+
+        .category-count {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .verse-widget {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(106, 67, 142, 0.1), rgba(139, 95, 191, 0.1));
+        }
+
+        .verse-text {
+            font-style: italic;
+            color: #6a438e;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .verse-reference {
+            color: #8b5fbf;
+            font-weight: bold;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .search-button {
+            background: #6a438e;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .search-button:hover {
+            background: #8b5fbf;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .pagination a, .pagination span {
+            padding: 0.8rem 1.2rem;
+            text-decoration: none;
+            border: 1px solid #ddd;
+            color: #555;
+        }
+
+        .pagination a:hover {
+            background: #6a438e;
+            color: white;
+            border-color: #6a438e;
+        }
+
+        .pagination .current {
+            background: #6a438e;
+            color: white;
+            border-color: #6a438e;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #6a438e 0%, #4a2c5c 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 2rem 0 1.5rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .footer-made-with {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .footer-made-with .heart {
+            color: #ff6b6b;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            main {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .nav-menu {
+                gap: 1rem;
+            }
+            
+            .nav-menu li a {
+                font-size: 1rem;
+                padding: 0.4rem 0.8rem;
+            }
+            
+            .blog-header h1 {
+                font-size: 2rem;
+            }
+            
+            .blog-post {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">✝ Jesus Is The Saviour</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="#blog" class="active">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#donate">Donate</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+            <div class="main-content">
+                <div class="blog-header">
+                    <h1>Faith & Scripture</h1>
+                    <p>Exploring God's Word and Christian Living</p>
+                </div>
+
+                <div class="blog-posts">
+                    <article class="blog-post">
+                        <div class="post-meta">
+                            <span class="post-category">Bible Study</span>
+                            <span class="post-date">January 15, 2025</span>
+                        </div>
+                        <h2 class="post-title">
+                            <a href="#">Walking in Faith: Trusting God's Perfect Timing</a>
+                        </h2>
+                        <p class="post-excerpt">Life often feels uncertain, but God's timing is always perfect. Discover how to trust in His plan even when we can't see the path ahead. Through Biblical examples and personal reflection, we learn to wait on the Lord with confidence and peace.</p>
+                        <div class="post-footer">
+                            <a href="#" class="read-more">Continue Reading</a>
+                            <div class="post-stats">Comments (12) • 8 min read</div>
+                        </div>
+                    </article>
+
+                    <article class="blog-post">
+                        <div class="post-meta">
+                            <span class="post-category">Prayer</span>
+                            <span class="post-date">January 12, 2025</span>
+                        </div>
+                        <h2 class="post-title">
+                            <a href="#">The Power of Persistent Prayer</a>
+                        </h2>
+                        <p class="post-excerpt">Jesus taught us to never give up in prayer. Explore the parable of the persistent widow and discover how consistent prayer transforms both our circumstances and our hearts. Learn practical ways to maintain a consistent prayer life.</p>
+                        <div class="post-footer">
+                            <a href="#" class="read-more">Continue Reading</a>
+                            <div class="post-stats">Comments (8) • 5 min read</div>
+                        </div>
+                    </article>
+
+                    <article class="blog-post">
+                        <div class="post-meta">
+                            <span class="post-category">Christian Living</span>
+                            <span class="post-date">January 10, 2025</span>
+                        </div>
+                        <h2 class="post-title">
+                            <a href="#">Understanding Grace Through Romans 8</a>
+                        </h2>
+                        <p class="post-excerpt">Romans 8 reveals the incredible truth about God's grace and our identity in Christ. Join us for an in-depth study of Paul's powerful words about life in the Spirit and freedom from condemnation.</p>
+                        <div class="post-footer">
+                            <a href="#" class="read-more">Continue Reading</a>
+                            <div class="post-stats">Comments (15) • 12 min read</div>
+                        </div>
+                    </article>
+
+                    <article class="blog-post">
+                        <div class="post-meta">
+                            <span class="post-category">Devotional</span>
+                            <span class="post-date">January 8, 2025</span>
+                        </div>
+                        <h2 class="post-title">
+                            <a href="#">Loving Others as Christ Loves Us</a>
+                        </h2>
+                        <p class="post-excerpt">Christ's commandment to love one another isn't just a suggestion—it's the mark of true discipleship. Learn practical ways to show Christ's love in daily interactions and relationships.</p>
+                        <div class="post-footer">
+                            <a href="#" class="read-more">Continue Reading</a>
+                            <div class="post-stats">Comments (6) • 6 min read</div>
+                        </div>
+                    </article>
+
+                    <article class="blog-post">
+                        <div class="post-meta">
+                            <span class="post-category">Testimony</span>
+                            <span class="post-date">January 5, 2025</span>
+                        </div>
+                        <h2 class="post-title">
+                            <a href="#">From Darkness to Light: A Story of Redemption</a>
+                        </h2>
+                        <p class="post-excerpt">Read how God transformed a life from addiction and despair to hope and purpose. This powerful testimony shows that no one is beyond the reach of God's redeeming love and grace.</p>
+                        <div class="post-footer">
+                            <a href="#" class="read-more">Continue Reading</a>
+                            <div class="post-stats">Comments (23) • 7 min read</div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="pagination">
+                    <a href="#">‹ Previous</a>
+                    <span class="current">1</span>
+                    <a href="#">2</a>
+                    <a href="#">3</a>
+                    <a href="#">Next ›</a>
+                </div>
+            </div>
+
+            <aside class="sidebar">
+                <div class="widget">
+                    <div class="widget-header">Search</div>
+                    <div class="widget-content">
+                        <form class="search-form">
+                            <input type="text" class="search-input" placeholder="Search articles...">
+                            <button type="submit" class="search-button">🔍</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="widget verse-widget">
+                    <div class="widget-header">Daily Verse</div>
+                    <div class="widget-content">
+                        <div class="verse-text">"Trust in the Lord with all your heart and lean not on your own understanding."</div>
+                        <div class="verse-reference">Proverbs 3:5</div>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-header">Recent Posts</div>
+                    <div class="widget-content">
+                        <ul class="recent-posts-list">
+                            <li>
+                                <a href="#" class="recent-post-title">Walking in Faith: Trusting God's Perfect Timing</a>
+                                <div class="recent-post-date">January 15, 2025</div>
+                            </li>
+                            <li>
+                                <a href="#" class="recent-post-title">The Power of Persistent Prayer</a>
+                                <div class="recent-post-date">January 12, 2025</div>
+                            </li>
+                            <li>
+                                <a href="#" class="recent-post-title">Understanding Grace Through Romans 8</a>
+                                <div class="recent-post-date">January 10, 2025</div>
+                            </li>
+                            <li>
+                                <a href="#" class="recent-post-title">Loving Others as Christ Loves Us</a>
+                                <div class="recent-post-date">January 8, 2025</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-header">Categories</div>
+                    <div class="widget-content">
+                        <ul class="categories-list">
+                            <li><a href="#">Bible Study <span class="category-count">(12)</span></a></li>
+                            <li><a href="#">Prayer <span class="category-count">(8)</span></a></li>
+                            <li><a href="#">Christian Living <span class="category-count">(15)</span></a></li>
+                            <li><a href="#">Devotional <span class="category-count">(10)</span></a></li>
+                            <li><a href="#">Testimony <span class="category-count">(6)</span></a></li>
+                            <li><a href="#">Youth Ministry <span class="category-count">(4)</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#terms">Terms</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#gdpr">GDPR Policy</a>
+                <a href="#donation-policy">Donation Policy</a>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2025 Jesus Is The Saviour. All rights reserved. | "Let your light shine before others." Matthew 5:16
+                </div>
+                <div class="footer-made-with">
+                    Made With <span class="heart">❤️</span> With Claude
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Search functionality
+        document.querySelector('.search-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const searchTerm = this.querySelector('.search-input').value;
+            if (searchTerm) {
+                alert(`Searching for: "${searchTerm}"`);
+            }
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

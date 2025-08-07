@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonies - Jesus Is The Saviour</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #f8f4ff 0%, #e8e0f5 50%, #d4c4e8 100%);
+            min-height: 100vh;
+            color: #4a2c5c;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(106, 67, 142, 1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.3rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-menu li a:hover {
+            background: none;
+            transform: none;
+        }
+
+        .nav-menu li a.active {
+            color: white;
+            font-weight: normal;
+        }
+
+        main {
+            margin-top: 70px;
+            padding: 1.5rem 0;
+        }
+
+        .testimonies-hero {
+            text-align: center;
+            padding: 3rem 0 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .testimonies-hero h1 {
+            font-size: 2.5rem;
+            color: #6a438e;
+            margin-bottom: 0.8rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .testimonies-hero p {
+            font-size: 1.1rem;
+            color: #7854a1;
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .share-testimony-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #8b5fbf 0%, #6a438e 100%);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(139, 95, 191, 0.4);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .share-testimony-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(139, 95, 191, 0.6);
+        }
+
+        .verse-section {
+            text-align: center;
+            background: rgba(139, 95, 191, 0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border: 2px solid rgba(139, 95, 191, 0.2);
+        }
+
+        .verse-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #6a438e;
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .verse-reference {
+            font-size: 1rem;
+            color: #8b5fbf;
+            font-weight: bold;
+        }
+
+        .testimonies-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(139, 95, 191, 0.1);
+            color: #6a438e;
+            padding: 0.8rem 1.5rem;
+            border: 2px solid rgba(139, 95, 191, 0.3);
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, #8b5fbf 0%, #6a438e 100%);
+            color: white;
+            border-color: #8b5fbf;
+            transform: translateY(-2px);
+        }
+
+        .testimonies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .testimony-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 35px rgba(106, 67, 142, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimony-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #8b5fbf 0%, #6a438e 100%);
+        }
+
+        .testimony-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(106, 67, 142, 0.3);
+        }
+
+        .testimony-category {
+            display: inline-block;
+            background: rgba(139, 95, 191, 0.1);
+            color: #8b5fbf;
+            padding: 0.4rem 1rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .testimony-title {
+            font-size: 1.5rem;
+            color: #6a438e;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .testimony-content {
+            color: #5a4c6b;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .testimony-content::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: -15px;
+            font-size: 3rem;
+            color: rgba(139, 95, 191, 0.2);
+            font-family: serif;
+        }
+
+        .testimony-author {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(139, 95, 191, 0.2);
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5fbf 0%, #6a438e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .author-details h4 {
+            color: #6a438e;
+            margin-bottom: 0.2rem;
+        }
+
+        .author-details span {
+            color: #8b5fbf;
+            font-size: 0.9rem;
+        }
+
+        .testimony-date {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .submit-testimony {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(106, 67, 142, 0.2);
+        }
+
+        .submit-testimony h2 {
+            color: #6a438e;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .submit-testimony p {
+            color: #5a4c6b;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #6a438e;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(139, 95, 191, 0.3);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #8b5fbf;
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #8b5fbf 0%, #6a438e 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(139, 95, 191, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(139, 95, 191, 0.6);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #6a438e 0%, #4a2c5c 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 2rem 0 1.5rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .footer-made-with {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .no-testimonies {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #7854a1;
+        }
+
+        .no-testimonies-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: #8b5fbf;
+        }
+
+        .no-testimonies h3 {
+            color: #6a438e;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .no-testimonies p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .no-testimonies em {
+            font-style: italic;
+            color: #6a438e;
+            font-size: 1.05rem;
+        }
+
+        .verse-ref {
+            display: block;
+            margin-top: 0.5rem;
+            color: #8b5fbf;
+            font-weight: bold;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .testimonies-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-menu {
+                gap: 1rem;
+            }
+            
+            .nav-menu li a {
+                font-size: 1rem;
+                padding: 0.4rem 0.8rem;
+            }
+            
+            .testimonies-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">✝ Jesus Is The Saviour</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#testimonies" class="active">Testimonies</a></li>
+                <li><a href="donate.html">Donate</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="testimonies-hero">
+            <h1>God's Amazing Work</h1>
+            <p>Read inspiring stories of how God continues to work miracles, answer prayers, and transform lives today. These testimonies will strengthen your faith and remind you of His endless love.</p>
+            <a href="#share-testimony" class="share-testimony-btn">Share Your Testimony</a>
+        </section>
+
+        <section class="verse-section">
+            <div class="verse-text">
+                "Come and hear, all you who fear God; let me tell you what he has done for me."
+            </div>
+            <div class="verse-reference">Psalm 66:16</div>
+        </section>
+
+        <section class="testimonies-filter">
+            <button class="filter-btn active" onclick="filterTestimonies('all')">All Stories</button>
+            <button class="filter-btn" onclick="filterTestimonies('healing')">Healing</button>
+            <button class="filter-btn" onclick="filterTestimonies('prayer')">Prayer Answers</button>
+            <button class="filter-btn" onclick="filterTestimonies('salvation')">Salvation</button>
+            <button class="filter-btn" onclick="filterTestimonies('provision')">God's Provision</button>
+            <button class="filter-btn" onclick="filterTestimonies('guidance')">Divine Guidance</button>
+        </section>
+
+        <section class="testimonies-grid">
+            <div class="no-testimonies">
+                <div class="no-testimonies-icon">✨</div>
+                <h3>Be the First to Share</h3>
+                <p>No testimonies shared yet. When someone chooses to share their story of God's goodness, it will appear here to encourage and strengthen others in their faith journey.</p>
+                <p><em>"Let the redeemed of the Lord tell their story—those he redeemed from the lands of the east and west, from north and south."</em></p>
+                <span class="verse-ref">- Psalm 107:2-3</span>
+            </div>
+        </section>
+
+        <section class="submit-testimony" id="share-testimony">
+            <h2>Share Your Testimony</h2>
+            <p>Has God done something amazing in your life? Your story could encourage and strengthen others in their faith journey. Share how God has worked in your life!</p>
+            
+            <form id="testimonyForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Name (or initials)</label>
+                        <input type="text" class="form-input" placeholder="Your name or initials" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location (optional)</label>
+                        <input type="text" class="form-input" placeholder="City, State/Country">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select class="form-select" required>
+                        <option value="">Select a category</option>
+                        <option value="healing">Physical or Emotional Healing</option>
+                        <option value="prayer">Prayer Answer</option>
+                        <option value="salvation">Salvation Story</option>
+                        <option value="provision">God's Provision</option>
+                        <option value="guidance">Divine Guidance</option>
+                        <option value="miracle">Miracle</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-input" placeholder="Give your testimony a title" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Your Testimony</label>
+                    <textarea class="form-textarea" placeholder="Share your story of how God has worked in your life..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <input type="checkbox" required> I give permission to publish this testimony on the website
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit My Testimony</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#terms">Terms</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#gdpr">GDPR Policy</a>
+                <a href="#donation-policy">Donation Policy</a>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2025 Jesus Is The Saviour. All rights reserved. | "Let the redeemed of the Lord tell their story." Psalm 107:2
+                </div>
+                <div class="footer-made-with">
+                    Made With <span class="heart">❤️</span> With Claude
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Filter testimonies by category
+        function filterTestimonies(category) {
+            const cards = document.querySelectorAll('.testimony-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Show/hide cards
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeInUp 0.5s ease-out';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Handle testimony form submission
+        document.getElementById('testimonyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            
+            // Show success message
+            alert('Thank you for sharing your testimony! We will review it and publish it soon. God bless you for encouraging others with your story!');
+            
+            // Reset form
+            this.reset();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
